@@ -62,6 +62,45 @@ export const LAYER_LABELS: Record<Layer, string> = {
   observability: "Observability",
 };
 
+export const RESULT_GROUPS: Array<{
+  id: "frontend" | "backend" | "deployment" | "integrations";
+  title: string;
+  layers: Layer[];
+}> = [
+  {
+    id: "frontend",
+    title: "Frontend",
+    layers: ["webFrontend", "mobileFrontend", "desktopFrontend"],
+  },
+  {
+    id: "backend",
+    title: "Backend",
+    layers: ["backend", "database", "cache", "queue", "realtimeTransport"],
+  },
+  {
+    id: "deployment",
+    title: "Deployment",
+    layers: ["hosting", "cdn"],
+  },
+  {
+    id: "integrations",
+    title: "Integrations",
+    layers: [
+      "auth",
+      "storage",
+      "payments",
+      "search",
+      "vector",
+      "warehouse",
+      "messaging",
+      "mobileDelivery",
+      "observability",
+    ],
+  },
+];
+
+export type ResultGroupId = (typeof RESULT_GROUPS)[number]["id"];
+
 export const ASSEMBLY_ORDER: Layer[] = [
   "webFrontend",
   "mobileFrontend",

@@ -5,8 +5,14 @@ import Link from "next/link";
 import { Collapsible } from "radix-ui";
 import { useMemo, useState } from "react";
 import { LayerRow, ScalingTimeline } from "@/components/result/stack-card";
+import { TechLogo } from "@/components/result/tech-logo";
 import { Button } from "@/components/ui/button";
-import type { AssembledStack, RecommendationResult } from "@/lib/types";
+import type {
+  AssembledStack,
+  ChosenLayer,
+  RecommendationResult,
+} from "@/lib/types";
+import { RESULT_GROUPS } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export function ResultActions() {
@@ -35,6 +41,52 @@ export function ResultActions() {
   );
 }
 
+function groupLayers(layers: ChosenLayer[]) {
+  return RESULT_GROUPS.map((group) => ({
+    ...group,
+    items: layers.filter((item) => group.layers.includes(item.layer)),
+  })).filter((group) => group.items.length > 0);
+}
+
+function StackOverview({ layers }: { layers: ChosenLayer[] }) {
+  const groups = groupLayers(layers);
+  if (groups.length === 0) {
+    return null;
+  }
+
+  return (
+    <section aria-labelledby="overview-heading" className="mt-10">
+      <h2 id="overview-heading" className="sr-only">
+        Stack at a glance
+      </h2>
+      <div className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
+        {groups.map((group) => (
+          <div key={group.id} className="bg-card px-4 py-4">
+            <p className="font-mono text-xs text-primary">{group.title}</p>
+            <ul className="mt-3 space-y-2">
+              {group.items.map((item) => (
+                <li
+                  key={`${item.layer}-${item.chosen.component.id}`}
+                  className="flex items-center gap-2.5"
+                >
+                  <TechLogo
+                    componentId={item.chosen.component.id}
+                    name={item.chosen.component.name}
+                    size="sm"
+                  />
+                  <span className="font-mono text-sm text-foreground">
+                    {item.chosen.component.name}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function PerspectiveCard({
   item,
   technical,
@@ -51,6 +103,7 @@ function PerspectiveCard({
         : item.perspective === "scale"
           ? "Maximum scale headroom"
           : "Alternative";
+  const groups = groupLayers(item.layers);
 
   return (
     <Collapsible.Root open={open} onOpenChange={setOpen}>
@@ -79,13 +132,28 @@ function PerspectiveCard({
           <p className="text-sm leading-relaxed text-muted-foreground">
             {technical ? item.summary : item.plainSummary}
           </p>
-          <ul className="mt-4 space-y-1 font-mono text-xs text-muted-foreground">
-            {item.layers.slice(0, 8).map((layer) => (
-              <li key={`${layer.layer}-${layer.chosen.component.id}`}>
-                {layer.chosen.component.name}
-              </li>
+          <div className="mt-4 space-y-4">
+            {groups.map((group) => (
+              <div key={group.id}>
+                <p className="font-mono text-xs text-primary">{group.title}</p>
+                <ul className="mt-2 space-y-1.5">
+                  {group.items.map((layer) => (
+                    <li
+                      key={`${layer.layer}-${layer.chosen.component.id}`}
+                      className="flex items-center gap-2 font-mono text-xs text-muted-foreground"
+                    >
+                      <TechLogo
+                        componentId={layer.chosen.component.id}
+                        name={layer.chosen.component.name}
+                        size="sm"
+                      />
+                      {layer.chosen.component.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </Collapsible.Content>
     </Collapsible.Root>
@@ -102,6 +170,8 @@ export function ResultView({ result }: { result: RecommendationResult }) {
     }
     return bestOverall.layers.filter((item) => item.layer !== "observability");
   }, [bestOverall.layers, technical]);
+
+  const groups = groupLayers(visibleLayers);
 
   return (
     <article>
@@ -127,23 +197,30 @@ export function ResultView({ result }: { result: RecommendationResult }) {
           {technical ? "Show plain language" : "Show technical detail"}
         </Button>
       </div>
-      <section aria-labelledby="layers-heading" className="mt-14">
-        <h2
-          id="layers-heading"
-          className="text-sm font-medium text-muted-foreground"
+      <StackOverview layers={visibleLayers} />
+      {groups.map((group) => (
+        <section
+          key={group.id}
+          aria-labelledby={`${group.id}-heading`}
+          className="mt-14"
         >
-          Recommended layers
-        </h2>
-        <div className="mt-6">
-          {visibleLayers.map((item) => (
-            <LayerRow
-              key={`${item.layer}-${item.chosen.component.id}`}
-              item={item}
-              technical={technical}
-            />
-          ))}
-        </div>
-      </section>
+          <h2
+            id={`${group.id}-heading`}
+            className="text-sm font-medium text-muted-foreground"
+          >
+            {group.title}
+          </h2>
+          <div className="mt-6">
+            {group.items.map((item) => (
+              <LayerRow
+                key={`${item.layer}-${item.chosen.component.id}`}
+                item={item}
+                technical={technical}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
       <ScalingTimeline story={bestOverall.scaling} />
       {alternatives.length > 0 ? (
         <section aria-labelledby="alt-heading" className="mt-14">

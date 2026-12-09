@@ -18,7 +18,6 @@ import {
   walkQuestionTree,
 } from "@/lib/questions";
 import type { Answers } from "@/lib/types";
-import { SECTION_LABELS } from "@/lib/types";
 
 function answersFromParam(raw: string | null): Answers {
   if (!raw) {
@@ -46,7 +45,7 @@ export function WizardFlow() {
     ? (QUESTIONS_BY_ID[reviewId] ?? walk.pending)
     : walk.pending;
   const copy = question
-    ? questionCopy(question, answers.role)
+    ? questionCopy(question, answers.role, answers)
     : { prompt: "", helper: undefined };
 
   useEffect(() => {
@@ -166,10 +165,6 @@ export function WizardFlow() {
   const min = question.minSelections ?? 1;
   const canContinue =
     question.kind !== "multi" || selectedIds.filter(Boolean).length >= min;
-  const sectionName = question.section
-    ? SECTION_LABELS[question.section]
-    : "Questions";
-
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
@@ -180,7 +175,7 @@ export function WizardFlow() {
         <div className="mx-auto max-w-xl">
           <ProgressBar
             value={progress.ratio}
-            label={`Section ${progress.sectionIndex} of ${progress.sectionTotal} · ${sectionName} · Question ${progress.sectionStep} of ${progress.sectionCount} (${progress.step} of ${progress.total})`}
+            label={`${progress.step} of ${progress.total}`}
           />
         </div>
       </div>

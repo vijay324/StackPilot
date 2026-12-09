@@ -261,6 +261,87 @@ export function buildProfile(answers: Answers): Profile {
     seo = product === "website" ? "must" : "nice";
   }
 
+  const scaleYear1 = first(answers, "scaleYear1", "1k-10k");
+  const deployPreference = first(answers, "deployPreference", "unsure");
+  const payments = first(answers, "payments", "none");
+  const auth = first(answers, "auth", "none");
+
+  const realtimeExplicit = answers.realtime;
+  const realtime = realtimeExplicit
+    ? realtimeExplicit
+    : product === "realtime"
+      ? "collab"
+      : "none";
+
+  const aiExplicit = answers.ai;
+  const ai = aiExplicit ? aiExplicit : product === "ai" ? "api" : "none";
+
+  const analyticsExplicit = answers.analytics;
+  const analytics = analyticsExplicit
+    ? analyticsExplicit
+    : product === "analytics"
+      ? "bi"
+      : "none";
+
+  const dataVolumeExplicit = answers.dataVolume;
+  const dataVolume = dataVolumeExplicit
+    ? dataVolumeExplicit
+    : scaleYear1 === "under-1k"
+      ? "small"
+      : scaleYear1 === "1m-plus"
+        ? "tb"
+        : scaleYear1 === "100k-1m"
+          ? "growing"
+          : "unsure";
+
+  const scaleAmbitionExplicit = answers.scaleAmbition;
+  const scaleAmbition = scaleAmbitionExplicit
+    ? scaleAmbitionExplicit
+    : scaleYear1 === "under-1k"
+      ? "local"
+      : scaleYear1 === "1m-plus"
+        ? "billion"
+        : scaleYear1 === "100k-1m"
+          ? "global"
+          : "national";
+
+  const trafficPatternExplicit = answers.trafficPattern;
+  const trafficPattern = trafficPatternExplicit
+    ? trafficPatternExplicit
+    : product === "analytics"
+      ? "batch"
+      : "steady";
+
+  const geoExplicit = answers.geo;
+  const geo = geoExplicit
+    ? geoExplicit
+    : scaleYear1 === "1m-plus"
+      ? "worldwide"
+      : "one-region";
+
+  const readWriteExplicit = answers.readWrite;
+  const readWrite = readWriteExplicit ? readWriteExplicit : "balanced";
+
+  const opsExplicit = answers.ops;
+  const ops = opsExplicit
+    ? opsExplicit
+    : deployPreference === "vps" ||
+        deployPreference === "cloud" ||
+        deployPreference === "self-hosted"
+      ? "light"
+      : "none";
+
+  const lockInExplicit = answers.lockIn;
+  const lockIn = lockInExplicit
+    ? lockInExplicit
+    : deployPreference === "vps" || deployPreference === "self-hosted"
+      ? "portable"
+      : deployPreference === "serverless" || deployPreference === "paas"
+        ? "ok"
+        : "unsure";
+
+  const consistency = first(answers, "consistency", "strong");
+
   return {
     role,
     team: first(answers, "team", "solo-learning"),
@@ -270,33 +351,33 @@ export function buildProfile(answers: Answers): Profile {
     nativeDepth: first(answers, "nativeDepth", "standard"),
     webKind,
     seo,
-    realtime: first(answers, "realtime", "none"),
+    realtime,
     offline: first(answers, "offline", "online"),
     media: first(answers, "media", "none"),
-    ai: first(answers, "ai", "none"),
+    ai,
     dataShape: first(answers, "dataShape", "unsure"),
-    dataVolume: first(answers, "dataVolume", "unsure"),
-    consistency: first(answers, "consistency", "strong"),
+    dataVolume,
+    consistency,
     search: first(answers, "search", "none"),
-    analytics: first(answers, "analytics", "none"),
-    scaleYear1: first(answers, "scaleYear1", "1k-10k"),
-    scaleAmbition: first(answers, "scaleAmbition", "national"),
-    trafficPattern: first(answers, "trafficPattern", "steady"),
-    geo: first(answers, "geo", "one-region"),
-    readWrite: first(answers, "readWrite", "balanced"),
+    analytics,
+    scaleYear1,
+    scaleAmbition,
+    trafficPattern,
+    geo,
+    readWrite,
     budget: first(answers, "budget", "under-50"),
     timeline: first(answers, "timeline", "1-3-months"),
     compliance: listOr(answers, "compliance", ["none"]).filter(
       (item) => item !== "none",
     ),
-    ops: first(answers, "ops", "none"),
-    deployPreference: first(answers, "deployPreference", "unsure"),
+    ops,
+    deployPreference,
     existingCloud: listOr(answers, "existingCloud", ["none"]).filter(
       (item) => item !== "none",
     ),
-    lockIn: first(answers, "lockIn", "unsure"),
-    auth: first(answers, "auth", "none"),
-    payments: first(answers, "payments", "none"),
+    lockIn,
+    auth,
+    payments,
     integrations: listOr(answers, "integrations", ["none"]).filter(
       (item) => item !== "none",
     ),

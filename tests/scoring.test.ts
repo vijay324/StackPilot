@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { COMPONENTS, COMPONENTS_BY_ID } from "@/lib/catalog";
+import { TECH_ICONS } from "@/lib/catalog/icons";
 import {
   decodeAnswers,
   encodeAnswers,
@@ -267,6 +268,14 @@ describe("catalog integrity", () => {
       }
     }
   });
+
+  test("tech icons map to real catalog components and official Simple Icons", () => {
+    for (const [id, icon] of Object.entries(TECH_ICONS)) {
+      expect(COMPONENTS_BY_ID[id], id).toBeTruthy();
+      expect(icon.slug).toBeTruthy();
+      expect(icon.path.length).toBeGreaterThan(10);
+    }
+  });
 });
 
 describe("question integrity", () => {
@@ -508,6 +517,40 @@ describe("recommend()", () => {
         "opensearch",
       ]),
     ).toBe(true);
+  });
+
+  test("short founder website path infers skipped questions and still recommends a static host", () => {
+    const shortPath: Answers = {
+      product: "website",
+      role: "founder",
+      team: "solo-learning",
+      auth: "none",
+      seo: "must",
+      scaleYear1: "under-1k",
+      budget: "zero",
+      timeline: "days",
+      compliance: "none",
+      deployPreference: "serverless",
+    };
+    const walk = walkQuestionTree(shortPath);
+    expect(walk.complete).toBe(true);
+    expect(walk.visible.length).toBeLessThanOrEqual(12);
+    const result = recommend(shortPath);
+    expect(hasAny(idsOf(result), ["astro", "nextjs"])).toBe(true);
+    expect(idsOf(result)).toContain("vercel");
+    expect(idsOf(result)).not.toContain("kubernetes");
+  });
+
+  test("VPS preference recommends a VPS host, not Vercel", () => {
+    const result = recommend({
+      ...soloDevSaas,
+      deployPreference: "vps",
+      ops: "light",
+      lockIn: "portable",
+    });
+    expect(hasAny(idsOf(result), ["coolify", "digitalocean"])).toBe(true);
+    expect(idsOf(result)).not.toContain("vercel");
+    expect(idsOf(result)).not.toContain("kubernetes");
   });
 });
 

@@ -48,9 +48,9 @@ export const HOSTING: Component[] = [
         "Long-lived multiplayer sockets are not a Vercel-only job.",
       ),
       rule(
-        { field: "deployPreference", is: "self-hosted" },
+        { field: "deployPreference", anyOf: ["self-hosted", "vps"] },
         "exclude",
-        "Vercel is not self-hosted.",
+        "Vercel is not a VPS or self-hosted box.",
       ),
       rule(
         { field: "ops", is: "dedicated" },
@@ -98,9 +98,9 @@ export const HOSTING: Component[] = [
       rule(lowOps, 3, "No servers."),
       rule({ field: "product", is: "api" }, -2, "Not an API platform."),
       rule(
-        { field: "deployPreference", is: "self-hosted" },
+        { field: "deployPreference", anyOf: ["self-hosted", "vps"] },
         "exclude",
-        "Netlify is not self-hosted.",
+        "Netlify is not a VPS or self-hosted box.",
       ),
     ],
     scaling: scaling(
@@ -160,9 +160,9 @@ export const HOSTING: Component[] = [
         "Durable Objects help, but WebRTC still needs a media layer.",
       ),
       rule(
-        { field: "deployPreference", is: "self-hosted" },
+        { field: "deployPreference", anyOf: ["self-hosted", "vps"] },
         "exclude",
-        "Workers are not self-hosted.",
+        "Workers are not a VPS you SSH into.",
       ),
     ],
     scaling: scaling(
@@ -208,9 +208,9 @@ export const HOSTING: Component[] = [
       ),
       rule(tinyTeam, 2, "You get deploys without Kubernetes."),
       rule(
-        { field: "deployPreference", is: "self-hosted" },
+        { field: "deployPreference", anyOf: ["self-hosted", "vps"] },
         "exclude",
-        "Render is not self-hosted.",
+        "Render is a PaaS, not a VPS you own.",
       ),
       rule(
         freeBudget,
@@ -250,9 +250,9 @@ export const HOSTING: Component[] = [
         "You will leave a prototype PaaS.",
       ),
       rule(
-        { field: "deployPreference", is: "self-hosted" },
+        { field: "deployPreference", anyOf: ["self-hosted", "vps"] },
         "exclude",
-        "Railway is not self-hosted.",
+        "Railway is a PaaS, not a VPS you own.",
       ),
     ],
     scaling: scaling(
@@ -312,6 +312,11 @@ export const HOSTING: Component[] = [
         -1,
         "Fly is a hosted VM platform.",
       ),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        -2,
+        "Fly is not a classic VPS you SSH into.",
+      ),
     ],
     scaling: scaling(
       "One region, one machine.",
@@ -361,6 +366,11 @@ export const HOSTING: Component[] = [
         "Multiplayer sockets are not a Lambda-only architecture.",
       ),
       rule({ field: "ops", is: "none" }, -1, "IAM and VPCs still exist."),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        "exclude",
+        "Lambda is not a VPS.",
+      ),
     ],
     scaling: scaling(
       "API Gateway + Lambda + a serverless DB.",
@@ -406,6 +416,11 @@ export const HOSTING: Component[] = [
         "exclude",
         "ECS is not on-prem.",
       ),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        "exclude",
+        "ECS is not a VPS you SSH into.",
+      ),
     ],
     scaling: scaling(
       "One Fargate service and RDS.",
@@ -450,6 +465,11 @@ export const HOSTING: Component[] = [
         "exclude",
         "EKS is the wrong first host.",
       ),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        "exclude",
+        "EKS is not a VPS.",
+      ),
     ],
     scaling: scaling(
       "Skip EKS at 10K users.",
@@ -489,6 +509,11 @@ export const HOSTING: Component[] = [
         { field: "deployPreference", is: "self-hosted" },
         "exclude",
         "Cloud Run is not on-prem.",
+      ),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        "exclude",
+        "Cloud Run is not a VPS.",
       ),
     ],
     scaling: scaling(
@@ -537,6 +562,11 @@ export const HOSTING: Component[] = [
         "exclude",
         "App Service is not on-prem (use AKS/Arc for that).",
       ),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        "exclude",
+        "App Service is not a VPS.",
+      ),
     ],
     scaling: scaling(
       "One App Service plan or Container App.",
@@ -564,9 +594,17 @@ export const HOSTING: Component[] = [
       ),
       rule({ field: "ops", is: "light" }, 2, "A developer can run a droplet."),
       rule(
-        { field: "deployPreference", anyOf: ["paas", "cloud", "self-hosted"] },
+        {
+          field: "deployPreference",
+          anyOf: ["paas", "cloud", "self-hosted", "vps"],
+        },
         1,
         "VMs you can SSH to.",
+      ),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        3,
+        "Droplets are a VPS with honest pricing.",
       ),
       rule({ field: "ops", is: "none" }, -2, "Someone has to patch the box."),
     ],
@@ -593,6 +631,11 @@ export const HOSTING: Component[] = [
         { field: "deployPreference", is: "self-hosted" },
         3,
         "This is self-hosted.",
+      ),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        3,
+        "A VPS with Docker Compose or Coolify is the job.",
       ),
       rule(
         { field: "lockIn", is: "portable" },
@@ -667,6 +710,11 @@ export const HOSTING: Component[] = [
         { field: "team", is: "solo-learning" },
         "exclude",
         "Do not start a first product on Kubernetes.",
+      ),
+      rule(
+        { field: "deployPreference", is: "vps" },
+        "exclude",
+        "A single VPS is not a Kubernetes cluster.",
       ),
       rule(freeBudget, "exclude", "Free-tier Kubernetes is a false economy."),
       rule(enterpriseBudget, 2, "You can staff it."),

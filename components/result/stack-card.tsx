@@ -1,3 +1,4 @@
+import { TechLogo } from "@/components/result/tech-logo";
 import { positiveReasons } from "@/lib/engine/score";
 import type { AssembledStack, ChosenLayer, ScoredComponent } from "@/lib/types";
 import { LAYER_LABELS } from "@/lib/types";
@@ -55,7 +56,8 @@ export function LayerRow({
       <p className="font-mono text-xs text-muted-foreground">
         {LAYER_LABELS[item.layer]}
       </p>
-      <h3 className="mt-2 font-mono text-base text-foreground">
+      <h3 className="mt-2 flex items-center gap-2.5 font-mono text-base text-foreground">
+        <TechLogo componentId={chosen.id} name={chosen.name} />
         {chosen.name}
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -83,7 +85,14 @@ export function LayerRow({
           <ul className="mt-2 space-y-2">
             {item.alternatives.map((alt: ScoredComponent) => (
               <li key={alt.component.id} className="text-sm">
-                <span className="font-mono text-xs">{alt.component.name}</span>
+                <span className="flex items-center gap-2 font-mono text-xs">
+                  <TechLogo
+                    componentId={alt.component.id}
+                    name={alt.component.name}
+                    size="sm"
+                  />
+                  {alt.component.name}
+                </span>
                 <span className="mt-1 block text-muted-foreground">
                   {positiveReasons(alt, 1)[0]?.reason ??
                     (technical

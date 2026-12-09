@@ -80,10 +80,10 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-                Answer a guided questionnaire about what you are building. A
-                scored catalog of real-world components. A layered
-                recommendation you can share — and a path from the first user to
-                a billion.
+                A short interview about the product — not a 30-question form.
+                Then a scored catalog of real components: frontend, backend,
+                deployment (including VPS), and the integrations that actually
+                apply.
               </p>
               <p className="mt-8 text-sm text-muted-foreground">
                 Or skip the preview and{" "}
@@ -120,8 +120,9 @@ export default function HomePage() {
                   Answer the brief
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Product, scale, team, budget, data, and integrations. Extra
-                  questions appear only when they matter. Back is always there.
+                  What you are building, who is shipping it, and the few
+                  constraints that change the stack. Follow-ups appear only when
+                  the last answer made them matter.
                 </p>
               </li>
               <li className="md:border-l md:border-border md:px-6">

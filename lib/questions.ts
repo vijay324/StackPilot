@@ -8,31 +8,96 @@ import type {
 } from "@/lib/types";
 import { SECTION_IDS } from "@/lib/types";
 
-export const QUESTIONS_START_ID = "role";
+export const QUESTIONS_START_ID = "product";
 
 export const QUESTIONS: Question[] = [
+  {
+    id: "product",
+    section: "what",
+    kind: "single",
+    prompt: "What are you building?",
+    helper:
+      "An e-commerce store, a SaaS product, a marketing site, an enterprise tool — pick the closest match. We’ll only ask what still changes the stack.",
+    options: [
+      {
+        id: "website",
+        label: "A marketing site or landing page",
+        description: "Public pages — brochure, blog, docs, or a campaign.",
+      },
+      {
+        id: "webapp",
+        label: "A SaaS product or signed-in web app",
+        description: "Accounts, dashboards, billing, portals.",
+      },
+      {
+        id: "store",
+        label: "An online store",
+        description: "Catalog, cart, and checkout.",
+      },
+      {
+        id: "internal",
+        label: "An internal or enterprise tool",
+        description: "Admin, ops, or company-only software.",
+      },
+      {
+        id: "mobile",
+        label: "A mobile app",
+        description: "iOS, Android, or both.",
+      },
+      {
+        id: "web-mobile",
+        label: "The same product on web and mobile",
+        description: "Browser plus iPhone/Android.",
+      },
+      {
+        id: "desktop",
+        label: "A desktop app",
+        description: "Software people install on Windows, Mac, or Linux.",
+      },
+      {
+        id: "api",
+        label: "An API or backend only",
+        description: "Other apps will call this. No product UI yet.",
+      },
+      {
+        id: "realtime",
+        label: "Realtime collaboration or chat",
+        description: "Live docs, rooms, presence, or messaging.",
+      },
+      {
+        id: "analytics",
+        label: "A data or analytics platform",
+        description: "Pipelines, warehouses, or reporting.",
+      },
+      {
+        id: "ai",
+        label: "An AI-powered product",
+        description:
+          "The main value is generating, searching, or chatting with models.",
+      },
+    ],
+  },
   {
     id: "role",
     section: "who",
     kind: "single",
-    prompt: "Who is answering these questions?",
-    helper:
-      "We’ll keep the wording simple, and only ask extra technical detail if you write code.",
+    prompt: "And you’ll be…",
+    helper: "This only changes how technical the later questions get.",
     options: [
       {
         id: "founder",
-        label: "Non-technical founder or product person",
-        description: "You have the idea. Someone else may write the code.",
+        label: "Steering the product, not writing most of the code",
+        description: "You have the idea. Someone else may implement it.",
       },
       {
         id: "developer",
-        label: "Developer",
-        description: "You will implement it yourself.",
+        label: "Building it yourself",
+        description: "You’ll implement the first version.",
       },
       {
         id: "lead",
-        label: "Technical lead of a team",
-        description: "You choose architecture for people who will ship it.",
+        label: "Choosing architecture for a team",
+        description: "You decide the stack; others ship it.",
       },
     ],
   },
@@ -40,29 +105,28 @@ export const QUESTIONS: Question[] = [
     id: "team",
     section: "who",
     kind: "single",
-    prompt: "Who will build the first version?",
+    prompt: "Who’s shipping version one?",
     options: [
       {
         id: "solo-learning",
         label: "Just me, still learning",
-        description: "You want a path that is hard to get stuck on.",
+        description: "Prefer a path that’s hard to get stuck on.",
       },
       {
         id: "solo-experienced",
-        label: "Just me, experienced",
-        description: "You can operate tools, but time still matters.",
+        label: "Just me, and I’ve shipped before",
       },
       {
         id: "small",
-        label: "2–5 people",
+        label: "A small team (2–5)",
       },
       {
         id: "large",
-        label: "6 or more people",
+        label: "A larger team (6+)",
       },
       {
         id: "agency",
-        label: "An agency or contractor will build it",
+        label: "An agency or contractor",
       },
     ],
   },
@@ -71,10 +135,10 @@ export const QUESTIONS: Question[] = [
     section: "who",
     kind: "multi",
     minSelections: 1,
-    prompt: "Which languages is the team already comfortable with?",
+    prompt: "What does the team already write fluently?",
     promptTechnical: "Which languages should bias the stack?",
     helper:
-      "Pick every language you would rather not relearn. “No preference” is fine.",
+      "We’ll lean toward these so you are not learning a language and a product at once. “No preference” is fine.",
     showWhen: { questionId: "role", anyOf: ["developer", "lead"] },
     options: [
       { id: "typescript", label: "TypeScript / JavaScript" },
@@ -92,79 +156,12 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: "product",
-    section: "what",
-    kind: "single",
-    prompt: "What are you building?",
-    helper:
-      "Pick the closest match. You can still get a full stack if the product spans more than one box.",
-    options: [
-      {
-        id: "website",
-        label: "Website",
-        description:
-          "Marketing site, blog, docs, or brochure — mostly public pages.",
-      },
-      {
-        id: "webapp",
-        label: "Web app",
-        description: "People sign in. Dashboards, SaaS, portals.",
-      },
-      {
-        id: "mobile",
-        label: "Mobile app",
-        description: "iOS, Android, or both.",
-      },
-      {
-        id: "web-mobile",
-        label: "Web and mobile",
-        description: "Same product on phones and in the browser.",
-      },
-      {
-        id: "desktop",
-        label: "Desktop app",
-        description: "Windows, macOS, or Linux software people install.",
-      },
-      {
-        id: "api",
-        label: "API or backend only",
-        description: "Other apps will call this. No product UI yet.",
-      },
-      {
-        id: "realtime",
-        label: "Realtime collaboration or chat",
-        description: "Live presence, documents, rooms, or messaging.",
-      },
-      {
-        id: "store",
-        label: "Online store",
-        description: "Catalog, cart, and checkout.",
-      },
-      {
-        id: "analytics",
-        label: "Data or analytics platform",
-        description: "Pipelines, warehouses, or reporting.",
-      },
-      {
-        id: "internal",
-        label: "Internal tool",
-        description: "Admin, ops, or company-only software.",
-      },
-      {
-        id: "ai",
-        label: "AI-powered product",
-        description:
-          "The main value is generating, searching, or chatting with models.",
-      },
-    ],
-  },
-  {
     id: "platforms",
     section: "what",
     kind: "multi",
     minSelections: 1,
-    prompt: "Which devices must it run on?",
-    helper: "Pick every surface that is required for version one.",
+    prompt: "Which devices are required for version one?",
+    helper: "Only what you must ship. Everything else can wait.",
     showWhen: {
       questionId: "product",
       anyOf: ["mobile", "web-mobile", "desktop"],
@@ -182,9 +179,10 @@ export const QUESTIONS: Question[] = [
     id: "nativeDepth",
     section: "what",
     kind: "single",
-    prompt: "How deep does it need to go into the device?",
+    prompt: "How much does it need the actual device?",
     promptTechnical: "How much native platform surface do you need?",
-    helper: "This decides a shared codebase versus a native app.",
+    helper:
+      "This is the shared-codebase vs native-app fork. Stay honest — “heavy” is Bluetooth, AR, or high-FPS graphics, not a camera button.",
     showWhen: {
       questionId: "product",
       anyOf: ["mobile", "web-mobile", "desktop"],
@@ -197,42 +195,49 @@ export const QUESTIONS: Question[] = [
       },
       {
         id: "device",
-        label: "Camera, maps, or notifications",
+        label: "Camera, maps, or push notifications",
         description: "Common device features, not exotic hardware.",
       },
       {
         id: "heavy",
-        label: "Heavy device features",
+        label: "Deep device features",
         description:
           "Bluetooth, AR, background processing, or high-FPS graphics.",
       },
     ],
   },
   {
+    id: "auth",
+    section: "what",
+    kind: "single",
+    prompt: "Do people sign in?",
+    helper: "This decides whether you need a user table, sessions, and auth.",
+    options: [
+      { id: "none", label: "No accounts — it’s public or anonymous" },
+      { id: "email", label: "Email and password" },
+      { id: "social", label: "Social login (Google, Apple, GitHub…)" },
+      { id: "passwordless", label: "Magic links or passkeys" },
+      { id: "sso", label: "Enterprise SSO (SAML, Okta)" },
+    ],
+  },
+  {
     id: "webKind",
     section: "what",
     kind: "single",
-    prompt: "What kind of website or web app is this?",
+    prompt: "Is it mostly public pages, or a signed-in app?",
+    helper:
+      "You already told us the product type — this only matters when both shapes are on the table.",
     showWhen: {
       questionId: "product",
-      anyOf: [
-        "website",
-        "webapp",
-        "web-mobile",
-        "store",
-        "internal",
-        "ai",
-        "realtime",
-      ],
+      anyOf: ["webapp", "web-mobile", "store", "ai"],
     },
     options: [
       { id: "public", label: "Mostly public content" },
       { id: "logged-in", label: "Mostly a signed-in app" },
-      { id: "both", label: "Public pages plus a signed-in app" },
+      { id: "both", label: "A public site plus a signed-in app" },
       {
         id: "editor",
-        label: "Editor-like and highly interactive",
-        description: "Canvas, documents, design tools, or dense UI.",
+        label: "An editor — canvas, documents, or dense UI",
       },
     ],
   },
@@ -240,11 +245,13 @@ export const QUESTIONS: Question[] = [
     id: "seo",
     section: "what",
     kind: "single",
-    prompt: "Does Google (or other search engines) need to find these pages?",
+    prompt: "Do these pages need to show up on Google?",
     promptTechnical: "How important is server-rendered, crawlable HTML?",
     showWhen: {
-      questionId: "product",
-      anyOf: ["website", "webapp", "web-mobile", "store", "ai"],
+      any: [
+        { questionId: "product", anyOf: ["website", "store"] },
+        { questionId: "webKind", anyOf: ["public", "both"] },
+      ],
     },
     options: [
       { id: "must", label: "Must be found on Google" },
@@ -256,9 +263,15 @@ export const QUESTIONS: Question[] = [
     id: "realtime",
     section: "what",
     kind: "single",
-    prompt: "Do people need to see updates instantly?",
+    prompt: "Do people need to see updates as they happen?",
     helper:
-      "Think chat, live dashboards, co-editing, or games — not ordinary page refresh.",
+      "Chat, live dashboards, co-editing — not a page that refreshes. Skip this if ordinary forms are enough.",
+    showWhen: {
+      not: {
+        questionId: "product",
+        anyOf: ["realtime", "website", "analytics"],
+      },
+    },
     options: [
       { id: "none", label: "No — ordinary pages and forms are enough" },
       { id: "notify", label: "Notifications only (email, push, badges)" },
@@ -299,6 +312,9 @@ export const QUESTIONS: Question[] = [
     section: "what",
     kind: "single",
     prompt: "Will people upload files?",
+    showWhen: {
+      not: { questionId: "product", anyOf: ["website", "analytics", "api"] },
+    },
     options: [
       { id: "none", label: "No uploads" },
       { id: "docs", label: "Images and documents" },
@@ -309,7 +325,11 @@ export const QUESTIONS: Question[] = [
     id: "ai",
     section: "what",
     kind: "single",
-    prompt: "Is AI part of the product?",
+    prompt: "Is AI actually part of the product?",
+    helper: "Skip this unless models are in the v1 value, not a later add-on.",
+    showWhen: {
+      not: { questionId: "product", anyOf: ["website", "store"] },
+    },
     options: [
       { id: "none", label: "No" },
       {
@@ -319,8 +339,8 @@ export const QUESTIONS: Question[] = [
       },
       {
         id: "rag",
-        label: "Search over our own documents",
-        description: "Chat or search that cites your files (RAG).",
+        label: "Search or chat over our own documents",
+        description: "RAG — answers that cite your files.",
       },
       {
         id: "train",
@@ -329,13 +349,133 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
+    id: "payments",
+    section: "integrations",
+    kind: "single",
+    prompt: "Do you take money in version one?",
+    showWhen: {
+      questionId: "product",
+      anyOf: [
+        "webapp",
+        "web-mobile",
+        "store",
+        "mobile",
+        "ai",
+        "desktop",
+        "realtime",
+      ],
+    },
+    options: [
+      { id: "none", label: "Not yet" },
+      { id: "once", label: "One-time payments" },
+      { id: "subscriptions", label: "Subscriptions" },
+      { id: "marketplace", label: "Marketplace payouts" },
+      { id: "iap", label: "In-app purchases (App Store / Play)" },
+      { id: "regional", label: "Regional gateways (UPI, local cards, etc.)" },
+    ],
+  },
+  {
+    id: "scaleYear1",
+    section: "scale",
+    kind: "single",
+    prompt: "How many people will use this in year one?",
+    helper:
+      "Guess. This is not a vanity metric — it decides whether we start on a hobby host or plan for a real cloud.",
+    options: [
+      { id: "under-1k", label: "Under 1,000 — a launch, a studio, a bet" },
+      { id: "1k-10k", label: "1,000–10,000" },
+      { id: "10k-100k", label: "10,000–100,000" },
+      { id: "100k-1m", label: "100,000–1 million" },
+      { id: "1m-plus", label: "1 million+" },
+    ],
+  },
+  {
+    id: "scaleAmbition",
+    section: "scale",
+    kind: "single",
+    prompt: "If this works, how large could it become?",
+    helper:
+      "This does not pick an expensive stack on day one. It shapes the 1 million → 1 billion story.",
+    showWhen: {
+      questionId: "scaleYear1",
+      anyOf: ["100k-1m", "1m-plus"],
+    },
+    options: [
+      { id: "local", label: "Small and local" },
+      { id: "national", label: "National" },
+      { id: "global", label: "Global, 100 million+ people" },
+      { id: "billion", label: "Billion-scale target" },
+    ],
+  },
+  {
+    id: "trafficPattern",
+    section: "scale",
+    kind: "single",
+    prompt: "How does traffic arrive?",
+    showWhen: {
+      any: [
+        { questionId: "product", anyOf: ["api"] },
+        { questionId: "scaleYear1", anyOf: ["100k-1m", "1m-plus"] },
+      ],
+    },
+    options: [
+      { id: "steady", label: "Fairly steady" },
+      { id: "spiky", label: "Spiky — launches, events, or viral moments" },
+      { id: "batch", label: "Mostly batch or scheduled work" },
+    ],
+  },
+  {
+    id: "geo",
+    section: "scale",
+    kind: "single",
+    prompt: "Where are the users?",
+    showWhen: {
+      questionId: "scaleYear1",
+      anyOf: ["10k-100k", "100k-1m", "1m-plus"],
+    },
+    options: [
+      { id: "one-region", label: "One country or region" },
+      { id: "multi-region", label: "Several regions" },
+      {
+        id: "worldwide",
+        label: "Worldwide, and latency matters",
+      },
+    ],
+  },
+  {
+    id: "readWrite",
+    section: "scale",
+    kind: "single",
+    prompt: "Is the product more about reading or writing?",
+    promptTechnical: "Read/write mix?",
+    showWhen: {
+      all: [
+        { questionId: "role", anyOf: ["developer", "lead"] },
+        { questionId: "scaleYear1", anyOf: ["100k-1m", "1m-plus"] },
+      ],
+    },
+    options: [
+      { id: "read-heavy", label: "Read-heavy" },
+      { id: "write-heavy", label: "Write-heavy" },
+      { id: "balanced", label: "Balanced" },
+    ],
+  },
+  {
     id: "dataShape",
     section: "data",
     kind: "single",
     prompt: "What does the information mostly look like?",
     helper:
-      "If you are not sure, pick “Not sure” — we will default to a relational database, which fits most products.",
+      "If you are not sure, pick “Not sure” — a relational database fits most products.",
     promptTechnical: "What is the primary data model?",
+    showWhen: {
+      not: {
+        all: [
+          { questionId: "product", anyOf: ["website"] },
+          { questionId: "auth", anyOf: ["none"] },
+        ],
+      },
+    },
     options: [
       {
         id: "relational",
@@ -365,6 +505,12 @@ export const QUESTIONS: Question[] = [
     section: "data",
     kind: "single",
     prompt: "How much data do you expect in a few years?",
+    showWhen: {
+      any: [
+        { questionId: "dataShape", anyOf: ["timeseries", "graph"] },
+        { questionId: "scaleYear1", anyOf: ["100k-1m", "1m-plus"] },
+      ],
+    },
     options: [
       { id: "small", label: "Small — fits on one laptop comfortably" },
       { id: "growing", label: "Growing to many gigabytes" },
@@ -380,7 +526,20 @@ export const QUESTIONS: Question[] = [
     promptTechnical: "What is your consistency requirement?",
     helperTechnical:
       "Strong consistency for money and inventory. Eventual consistency is fine for feeds and analytics.",
-    showWhen: { questionId: "role", anyOf: ["developer", "lead"] },
+    showWhen: {
+      all: [
+        { questionId: "role", anyOf: ["developer", "lead"] },
+        {
+          any: [
+            { questionId: "product", anyOf: ["store"] },
+            {
+              questionId: "payments",
+              anyOf: ["once", "subscriptions", "marketplace"],
+            },
+          ],
+        },
+      ],
+    },
     options: [
       {
         id: "strong",
@@ -398,6 +557,20 @@ export const QUESTIONS: Question[] = [
     section: "data",
     kind: "single",
     prompt: "Do people need to search inside your content?",
+    showWhen: {
+      any: [
+        {
+          questionId: "product",
+          anyOf: ["webapp", "web-mobile", "store", "internal", "ai"],
+        },
+        {
+          all: [
+            { questionId: "product", anyOf: ["website"] },
+            { not: { questionId: "auth", anyOf: ["none"] } },
+          ],
+        },
+      ],
+    },
     options: [
       { id: "none", label: "No" },
       { id: "filter", label: "Basic filtering (status, date, category)" },
@@ -411,7 +584,14 @@ export const QUESTIONS: Question[] = [
     id: "analytics",
     section: "data",
     kind: "single",
-    prompt: "Do you need reporting or analytics?",
+    prompt: "Do you need reporting beyond simple dashboards?",
+    showWhen: {
+      all: [
+        { not: { questionId: "product", anyOf: ["analytics"] } },
+        { questionId: "product", anyOf: ["webapp", "internal", "ai"] },
+        { questionId: "role", anyOf: ["developer", "lead"] },
+      ],
+    },
     options: [
       { id: "none", label: "No" },
       { id: "simple", label: "Simple dashboards" },
@@ -422,76 +602,10 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: "scaleYear1",
-    section: "scale",
-    kind: "single",
-    prompt: "How many people (or equivalent API calls) in year one?",
-    helper: "Guess. We will still plan a path toward much larger scale.",
-    options: [
-      { id: "under-1k", label: "Under 1,000" },
-      { id: "1k-10k", label: "1,000–10,000" },
-      { id: "10k-100k", label: "10,000–100,000" },
-      { id: "100k-1m", label: "100,000–1 million" },
-      { id: "1m-plus", label: "1 million+" },
-    ],
-  },
-  {
-    id: "scaleAmbition",
-    section: "scale",
-    kind: "single",
-    prompt: "If this works, how large could it become?",
-    helper:
-      "This does not pick an expensive stack on day one. It shapes the 1 million → 1 billion story.",
-    options: [
-      { id: "local", label: "Small and local" },
-      { id: "national", label: "National" },
-      { id: "global", label: "Global, 100 million+ people" },
-      { id: "billion", label: "Billion-scale target" },
-    ],
-  },
-  {
-    id: "trafficPattern",
-    section: "scale",
-    kind: "single",
-    prompt: "How does traffic arrive?",
-    options: [
-      { id: "steady", label: "Fairly steady" },
-      { id: "spiky", label: "Spiky — launches, events, or viral moments" },
-      { id: "batch", label: "Mostly batch or scheduled work" },
-    ],
-  },
-  {
-    id: "geo",
-    section: "scale",
-    kind: "single",
-    prompt: "Where are the users?",
-    options: [
-      { id: "one-region", label: "One country or region" },
-      { id: "multi-region", label: "Several regions" },
-      {
-        id: "worldwide",
-        label: "Worldwide, and latency matters",
-      },
-    ],
-  },
-  {
-    id: "readWrite",
-    section: "scale",
-    kind: "single",
-    prompt: "Is the product more about reading or writing?",
-    promptTechnical: "Read/write mix?",
-    showWhen: { questionId: "role", anyOf: ["developer", "lead"] },
-    options: [
-      { id: "read-heavy", label: "Read-heavy" },
-      { id: "write-heavy", label: "Write-heavy" },
-      { id: "balanced", label: "Balanced" },
-    ],
-  },
-  {
     id: "budget",
     section: "constraints",
     kind: "single",
-    prompt: "Monthly infrastructure budget?",
+    prompt: "What’s the monthly infrastructure budget?",
     helper: "Tools and hosting, not salaries.",
     options: [
       { id: "zero", label: "$0 — free tiers only" },
@@ -518,8 +632,7 @@ export const QUESTIONS: Question[] = [
     kind: "multi",
     minSelections: 1,
     prompt: "Any rules about data or industry?",
-    helper:
-      "Pick every rule that applies. “None” is the usual answer for an early product.",
+    helper: "“None” is the usual answer for an early product.",
     options: [
       { id: "none", label: "None of these", exclusive: true },
       { id: "gdpr", label: "GDPR" },
@@ -530,10 +643,54 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
+    id: "deployPreference",
+    section: "constraints",
+    kind: "single",
+    prompt: "How do you want this hosted?",
+    helper:
+      "This is the fork between “someone else runs the machines” and “we SSH in.” VPS sits in the middle.",
+    options: [
+      {
+        id: "serverless",
+        label: "Fully managed — no servers to think about",
+        description: "Vercel, Netlify, Cloudflare.",
+      },
+      {
+        id: "paas",
+        label: "A simple platform (PaaS)",
+        description: "Render, Railway, Fly.",
+      },
+      {
+        id: "vps",
+        label: "A VPS I control",
+        description: "Hetzner, DigitalOcean, Linode — a box you SSH into.",
+      },
+      {
+        id: "cloud",
+        label: "Our own cloud account",
+        description: "AWS, GCP, or Azure.",
+      },
+      {
+        id: "self-hosted",
+        label: "Self-hosted or on-premises",
+      },
+      { id: "unsure", label: "No preference — recommend something" },
+    ],
+  },
+  {
     id: "ops",
     section: "constraints",
     kind: "single",
     prompt: "Who will keep the servers healthy?",
+    showWhen: {
+      all: [
+        { questionId: "role", anyOf: ["developer", "lead"] },
+        {
+          questionId: "deployPreference",
+          anyOf: ["cloud", "self-hosted", "vps"],
+        },
+      ],
+    },
     options: [
       {
         id: "none",
@@ -550,24 +707,17 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: "deployPreference",
-    section: "constraints",
-    kind: "single",
-    prompt: "How do you want to host it?",
-    options: [
-      { id: "serverless", label: "Fully managed, no servers to think about" },
-      { id: "paas", label: "Managed platform (PaaS)" },
-      { id: "cloud", label: "Our own cloud account (AWS, GCP, Azure)" },
-      { id: "self-hosted", label: "Self-hosted or on-premises" },
-      { id: "unsure", label: "No preference" },
-    ],
-  },
-  {
     id: "existingCloud",
     section: "constraints",
     kind: "multi",
     minSelections: 1,
-    prompt: "Are you already tied to a cloud or vendor?",
+    prompt: "Are you already tied to a cloud?",
+    showWhen: {
+      any: [
+        { questionId: "deployPreference", anyOf: ["cloud"] },
+        { questionId: "role", anyOf: ["lead"] },
+      ],
+    },
     options: [
       { id: "none", label: "None", exclusive: true },
       { id: "aws", label: "AWS" },
@@ -584,6 +734,17 @@ export const QUESTIONS: Question[] = [
     prompt: "How do you feel about vendor lock-in?",
     helper:
       "A hosted backend can ship faster. Open-source stacks are easier to move later.",
+    showWhen: {
+      all: [
+        { questionId: "role", anyOf: ["developer", "lead"] },
+        {
+          not: {
+            questionId: "deployPreference",
+            anyOf: ["vps", "self-hosted", "serverless"],
+          },
+        },
+      ],
+    },
     options: [
       {
         id: "ok",
@@ -597,39 +758,20 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: "auth",
-    section: "integrations",
-    kind: "single",
-    prompt: "How will people sign in?",
-    options: [
-      { id: "none", label: "No accounts" },
-      { id: "email", label: "Email and password" },
-      { id: "social", label: "Social login (Google, Apple, GitHub…)" },
-      { id: "sso", label: "Enterprise SSO (SAML, Okta)" },
-      { id: "passwordless", label: "Passwordless or magic links" },
-    ],
-  },
-  {
-    id: "payments",
-    section: "integrations",
-    kind: "single",
-    prompt: "Do you take money?",
-    options: [
-      { id: "none", label: "No" },
-      { id: "once", label: "One-time payments" },
-      { id: "subscriptions", label: "Subscriptions" },
-      { id: "marketplace", label: "Marketplace payouts" },
-      { id: "iap", label: "In-app purchases (App Store / Play)" },
-      { id: "regional", label: "Regional gateways (UPI, local cards, etc.)" },
-    ],
-  },
-  {
     id: "integrations",
     section: "integrations",
     kind: "multi",
     minSelections: 1,
-    prompt: "Which extra pieces does version one need?",
+    prompt: "Which extra pieces does version one actually need?",
     helper: "Skip anything you can add later.",
+    showWhen: {
+      not: {
+        all: [
+          { questionId: "product", anyOf: ["website"] },
+          { questionId: "auth", anyOf: ["none"] },
+        ],
+      },
+    },
     options: [
       { id: "none", label: "None of these", exclusive: true },
       { id: "email", label: "Transactional email" },
@@ -738,13 +880,16 @@ export function getWizardProgress(answers: Answers): WizardProgress {
   const total = candidate.length;
   const current = walk.pending ?? walk.visible[walk.visible.length - 1] ?? null;
   const section: SectionId | null = current?.section ?? null;
+  const visibleSections = SECTION_IDS.filter((id) =>
+    candidate.some((question) => question.section === id),
+  );
   const sectionQuestions = candidate.filter(
     (question) => question.section === section,
   );
   const sectionStep = current
     ? sectionQuestions.findIndex((question) => question.id === current.id) + 1
     : sectionQuestions.length;
-  const sectionIdIndex = section ? SECTION_IDS.indexOf(section) : 0;
+  const sectionIdIndex = section ? visibleSections.indexOf(section) : 0;
 
   return {
     step: walk.complete ? total : answered + 1,
@@ -753,7 +898,7 @@ export function getWizardProgress(answers: Answers): WizardProgress {
     ratio: total === 0 ? 0 : answered / total,
     section,
     sectionIndex: sectionIdIndex + 1,
-    sectionTotal: SECTION_IDS.length,
+    sectionTotal: Math.max(visibleSections.length, 1),
     sectionStep: Math.max(sectionStep, 1),
     sectionCount: Math.max(sectionQuestions.length, 1),
   };
@@ -762,8 +907,52 @@ export function getWizardProgress(answers: Answers): WizardProgress {
 export function questionCopy(
   question: Question,
   role: string | undefined,
+  answers: Answers = {},
 ): { prompt: string; helper?: string } {
   const technical = role === "developer" || role === "lead";
+  const product = answers.product;
+
+  if (question.id === "ai" && product === "ai") {
+    return {
+      prompt: "The product is AI-first. How will you use the models?",
+      helper:
+        "Calling an API is the usual v1. RAG adds a vector store. Training your own is a different stack.",
+    };
+  }
+  if (question.id === "auth" && product === "webapp") {
+    return {
+      prompt: "SaaS needs accounts. How should people sign in?",
+      helper:
+        "This picks the auth library or vendor — not the rest of the app.",
+    };
+  }
+  if (question.id === "auth" && product === "website") {
+    return {
+      prompt: "Is this a public site, or do some people sign in?",
+      helper: "A brochure with no accounts stays simple. A portal does not.",
+    };
+  }
+  if (question.id === "payments" && product === "store") {
+    return {
+      prompt: "Checkout is in. How do you take money?",
+      helper: "This is the payments vendor, not whether you have a cart.",
+    };
+  }
+  if (question.id === "realtime" && product === "webapp") {
+    return {
+      prompt: "Do people need to see each other’s updates live?",
+      helper:
+        "Think chat, presence, or co-editing — not a page that refreshes.",
+    };
+  }
+  if (question.id === "deployPreference" && answers.budget === "zero") {
+    return {
+      prompt: "Free-tier hosting, or a small VPS you control?",
+      helper:
+        "Vercel/Netlify are $0 for many sites. A VPS is cheap and portable if you will SSH in.",
+    };
+  }
+
   return {
     prompt:
       technical && question.promptTechnical
